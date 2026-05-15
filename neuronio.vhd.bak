@@ -1,0 +1,31 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Tipo para vetor de 4 inteiros
+type int_array4 is array(3 downto 0) of integer range -32768 to 32767;
+
+entity neuronio is
+    port (
+        valor  : in  int_array4;
+        peso   : in  int_array4;
+        bias   : in  integer range -32768 to 32767;
+        saida  : out integer range -32768 to 32767
+    );
+end entity;
+
+architecture MAC of neuronio is
+
+	signal acc : integer range -32768 to 32767;
+
+begin
+
+        acc <= bias;
+
+        for i in 0 to 3 loop
+            acc <= acc + (valor(i) * peso(i));
+        end loop;
+
+        saida <= acc;
+
+end architecture;

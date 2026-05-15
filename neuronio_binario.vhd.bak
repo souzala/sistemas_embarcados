@@ -1,0 +1,40 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Tipo para vetor de 3 inteiros
+type int_array3 is array(2 downto 0) of integer range -32768 to 32767;
+
+entity neuronio_binario is
+    port (
+        valor  : in  int_array3;                -- entradas
+        peso   : in  int_array3;                -- pesos
+        bias   : in  integer range -32768 to 32767;
+        saida  : out std_logic;                 -- ativação binária
+    );
+end entity;
+
+architecture MAC of neuronio_binario is
+
+        signal acc : integer range -32768 to 32767;
+
+begin
+	resul <= '0';
+        -- Inicia acumulador com o bias
+        acc <= bias;
+
+        -- Soma: acc += valor[i] * peso[i]
+        for i in 0 to 2 loop
+            acc <= acc + (valor(i) * peso(i));
+        end loop;
+
+        -- Função de ativação binária (threshold 0)
+        if acc > 0 then
+            saida <= '1';
+	    --resul <= '1';
+        else
+            saida <= '0';
+	    --resul <= '1';
+        end if;
+
+end architecture;
